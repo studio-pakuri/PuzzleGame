@@ -11,5 +11,6 @@ public class MenuPart : MonoBehaviour
     {
         image = transform.Find("Icon/Image").GetComponent<Image>();
         button = transform.Find("Info/Button").GetComponent<Button>();
+    
     }
 }

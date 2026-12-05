@@ -10,4 +10,14 @@ public static class StaticEditerActions
         bool boardResult = board.RemoveObject(vec, out _);
         return floorResult || boardResult;
     }
+
+    public static EditerAction CreateFloorMode(FloorLayerTile tile)
+    {
+        return (vec, board, floor) =>
+        {
+            if (floor.ContainsKey(vec) && floor[vec] == tile) return false;
+            floor[vec] = tile;
+            return true;
+        };
+    }
 }
