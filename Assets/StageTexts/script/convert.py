@@ -35,7 +35,6 @@ for x, y in itertools.product(range(x_size), range(y_size)):
                 "type": 1
             })
         case 4:
-            array.append(0)
             objects.append({
                 "x": x,
                 "y": y,
