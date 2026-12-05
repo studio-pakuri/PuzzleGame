@@ -55,13 +55,14 @@ public class BoardRenderer : MonoBehaviour
             past[tileVec] = tile;
         }
         int blockIndex = 0;
+        bool playerExist = false;
         foreach (var (tileVec, boardObject) in boardView)
         {
-            // プレイヤーオブジェクトが存在しない時への対応が必要
             if (boardObject.type == BoardObjectTypes.PLAYER)
             {
                 // プレイヤーオブジェクトを必要な位置に移動
                 player.transform.position = tileVecConverter.ScreenPositionFromTileVec(tileVec);
+                playerExist = true;
             }
             else if (boardObject.type == BoardObjectTypes.BLOCK)
             {
@@ -80,5 +81,6 @@ public class BoardRenderer : MonoBehaviour
         {
             blocks[i].SetActive(false);
         }
+        player.SetActive(playerExist);
     }
 }

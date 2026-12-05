@@ -39,7 +39,7 @@ public class StageEditerSystem : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.Tab))
         {
-            mode += 1;
+            mode++;
             mode %= 4;
         }
     }
