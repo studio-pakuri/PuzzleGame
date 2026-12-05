@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 public class StageEditerSystem : MonoBehaviour
 {
     public BoardRenderer boardRenderer;
-    int mode = 0;
+    EditerAction editerAction;
     readonly Dictionary<TileVec, FloorLayerTile> floor = new();
     readonly MutableBoardState board = new();
     void Start()
@@ -20,27 +20,16 @@ public class StageEditerSystem : MonoBehaviour
         {
             Vector2 vector = Camera.main.ScreenToWorldPoint(Input.mousePosition);
             TileVec tileVec = boardRenderer.tileVecConverter.TileVecFromScreenPosition(vector);
-            switch (mode)
+            if (editerAction != null)
             {
-                case 0:
-                    floor.Remove(tileVec);
-                    break;
-                case 1:
-                    floor[tileVec] = FloorLayerTile.WALL;
-                    break;
-                case 2:
-                    floor[tileVec] = FloorLayerTile.FLOOR;
-                    break;
-                case 3:
-                    floor[tileVec] = FloorLayerTile.POINT;
-                    break;
+                bool result = editerAction(tileVec, board, floor);
+                if (result) boardRenderer.UpdateStage(new DictionaryFloorViewWrapper(floor), board);
             }
-            boardRenderer.UpdateStage(new DictionaryFloorViewWrapper(floor), board);
         }
-        if (Input.GetKeyDown(KeyCode.Tab))
-        {
-            mode++;
-            mode %= 4;
-        }
+    }
+
+    public void SetAction(EditerAction newEditerAction)
+    {
+        editerAction = newEditerAction;
     }
 }

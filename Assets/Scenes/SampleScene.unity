@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0fa608aaff7d0c4fac3121289c2ba4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stageFile: {fileID: 4900000, guid: 162848c9441b3c74a9dbbae2a35fc7ae, type: 3}
+  stageFile: {fileID: 4900000, guid: 3c9ea80a75292ec4f979ba4c103220b5, type: 3}
   boardRenderer: {fileID: 1032849702}
 --- !u!1 &519420028
 GameObject:
