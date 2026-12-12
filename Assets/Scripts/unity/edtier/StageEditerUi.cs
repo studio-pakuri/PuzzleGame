@@ -8,6 +8,7 @@ public class StageEditerUi : MonoBehaviour
     [SerializeField] GameObject menuPart;
     [SerializeField] GameObject content;
     [SerializeField] TileMenuData[] tileMenuDatas;
+    [SerializeField] ObjectMenuData[] objectMenuDatas;
     public void Start()
     {
         foreach (TileMenuData data in tileMenuDatas)
@@ -16,6 +17,18 @@ public class StageEditerUi : MonoBehaviour
             MenuPart menu = part.GetComponent<MenuPart>();
             menu.image.sprite = data.sprite;
             EditerAction action = StaticEditerActions.CreateFloorMode(data.tile);
+            menu.button.onClick.AddListener(() =>
+            {
+                stageEditerSystem.SetAction(action);
+            });
+            part.transform.SetParent(content.transform);
+        }
+        foreach (ObjectMenuData data in objectMenuDatas)
+        {
+            GameObject part = Instantiate(menuPart);
+            MenuPart menu = part.GetComponent<MenuPart>();
+            menu.image.sprite = data.sprite;
+            EditerAction action = StaticEditerActions.CreateObjectMode(data.type);
             menu.button.onClick.AddListener(() =>
             {
                 stageEditerSystem.SetAction(action);
