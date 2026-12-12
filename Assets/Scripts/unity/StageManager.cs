@@ -15,15 +15,6 @@ public class StageManager : MonoBehaviour
     [SerializeField] BoardRenderer boardRenderer;
     TileVec? playerPosCache;
 
-    public enum StageType
-    {
-        WALL,
-        GROUND,
-        BLOCK_POINT,
-        BLOCK,
-        PLAYER
-    }
-
     public void LoadStageData()
     {
         byte[] bytes = stageFile.bytes;
