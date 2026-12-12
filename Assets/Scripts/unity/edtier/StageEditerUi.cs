@@ -15,6 +15,7 @@ public class StageEditerUi : MonoBehaviour
         {
             GameObject part = Instantiate(menuPart);
             MenuPart menu = part.GetComponent<MenuPart>();
+            menu.nameText.text = data.name;
             menu.image.sprite = data.sprite;
             EditerAction action = StaticEditerActions.CreateFloorMode(data.tile);
             menu.button.onClick.AddListener(() =>
@@ -27,6 +28,7 @@ public class StageEditerUi : MonoBehaviour
         {
             GameObject part = Instantiate(menuPart);
             MenuPart menu = part.GetComponent<MenuPart>();
+            menu.nameText.text = data.name;
             menu.image.sprite = data.sprite;
             EditerAction action = StaticEditerActions.CreateObjectMode(data.type);
             menu.button.onClick.AddListener(() =>
@@ -34,6 +36,7 @@ public class StageEditerUi : MonoBehaviour
                 stageEditerSystem.SetAction(action);
             });
             part.transform.SetParent(content.transform);
+            
         }
     }
 

@@ -333,6 +333,7 @@ GameObject:
   m_Component:
   - component: {fileID: 424263380}
   - component: {fileID: 424263379}
+  - component: {fileID: 424263381}
   m_Layer: 0
   m_Name: StageEditerSystem
   m_TagString: Untagged
@@ -368,6 +369,104 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &424263381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424263378}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Actions: {fileID: -944628639613478452, guid: 7ad3b8c05f5e662468894f83156f56b0, type: 3}
+  m_NotificationBehavior: 0
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents:
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 72c6ad66-3fb1-4b54-b463-be039c232b28
+    m_ActionName: Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: bd0fdf29-b354-451e-b699-9ff5bd77d2c8
+    m_ActionName: Player/Look[/Mouse/delta,/Pen/delta]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 1eb6a895-f026-4373-9279-81b054e2a50b
+    m_ActionName: Player/Fire[/Mouse/leftButton]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: ecb3e0e2-7542-439a-b936-ac0627ef18f0
+    m_ActionName: UI/Navigate[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: a0aca4c0-8750-4227-b088-e30d432f41ca
+    m_ActionName: UI/Submit[/Keyboard/enter]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 1f1bb96f-17e4-4b97-9166-369bbde586e8
+    m_ActionName: UI/Cancel[/Keyboard/escape]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 3b5e558b-fb6a-4a9b-9e5f-9897d146971f
+    m_ActionName: UI/Point[/Mouse/position,/Pen/position]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 41772cfb-b3eb-4dd7-95e4-59732b12b865
+    m_ActionName: UI/Click[/Mouse/leftButton,/Pen/tip]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 870b5f3f-52c3-4b26-bb4f-2663ebbc317d
+    m_ActionName: UI/ScrollWheel[/Mouse/scroll]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: ff3f3253-aa3e-40d4-b8fa-f49f4bf86444
+    m_ActionName: UI/MiddleClick[/Mouse/middleButton]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: c05c4bff-fe1e-477a-bef4-1bf7bd38a0b5
+    m_ActionName: UI/RightClick[/Mouse/rightButton]
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: bbcd659d-652c-4c1c-b7e9-510c17c144dd
+    m_ActionName: UI/TrackedDevicePosition
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: da337b21-bd6e-4d47-8120-4071b59dbd9a
+    m_ActionName: UI/TrackedDeviceOrientation
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 4eae2958-ba66-4cd8-9152-ee3bc587706d
+    m_ActionName: Editer/Put[/Mouse/leftButton]
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Editer
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1 &484064468
 GameObject:
   m_ObjectHideFlags: 0
@@ -857,10 +956,20 @@ MonoBehaviour:
   tileMenuDatas:
   - tile: 0
     sprite: {fileID: 21300000, guid: 1772be1c28a5fc8408f166dceb3f9c42, type: 3}
+    name: Wall
   - tile: 1
     sprite: {fileID: 21300000, guid: 48f6b5b98d6c380469bd1422c3a57550, type: 3}
+    name: Floor
   - tile: 2
     sprite: {fileID: 21300000, guid: 2a508b9b21a3b1043a7747bfdc89136e, type: 3}
+    name: Point
+  objectMenuDatas:
+  - type: 0
+    sprite: {fileID: 21300000, guid: 39c5c9690aa00aa448a39cfebd3bc708, type: 3}
+    name: Player
+  - type: 1
+    sprite: {fileID: 21300000, guid: 036c6e1a4d5f9134997440df78a40a9d, type: 3}
+    name: Block
 --- !u!1 &941492635
 GameObject:
   m_ObjectHideFlags: 0
