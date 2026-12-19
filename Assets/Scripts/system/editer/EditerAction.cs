@@ -33,16 +33,20 @@ public static class StaticEditerActions
 
     public static bool PutPlayerMode(TileVec vec, IWritableBoardView board, IDictionary<TileVec, FloorLayerTile> floor)
     {
-        var list = board.ToList();
-        foreach (var (objectVec, boardObject) in list)
+        if (floor.TryGetValue(vec, out var tile) && CanPutObject(tile))
         {
-            if (boardObject.type == BoardObjectTypes.PLAYER)
+            var list = board.ToList();
+            foreach (var (objectVec, boardObject) in list)
             {
-                board.RemoveObject(objectVec, out _);
+                if (boardObject.type == BoardObjectTypes.PLAYER)
+                {
+                    board.RemoveObject(objectVec, out _);
+                }
             }
+            board.SetObject(new BoardObject(BoardObjectTypes.PLAYER), vec);
+            return true;
         }
-        board.SetObject(new BoardObject(BoardObjectTypes.PLAYER), vec);
-        return true;
+        return false;
     }
 
     public static EditerAction CreateObjectMode(BoardObjectType type)
@@ -50,8 +54,14 @@ public static class StaticEditerActions
         if (type == BoardObjectType.PLAYER) return PutPlayerMode;
         return (vec, board, floor) =>
         {
-            board.SetObject(new BoardObject(type), vec);
-            return true;
+            if (floor.TryGetValue(vec, out var tile) && CanPutObject(tile))
+            {
+                board.SetObject(new BoardObject(type), vec);
+                return true;
+            }
+            return false;
         };
     }
+
+    private static bool CanPutObject(FloorLayerTile? tile) => tile == FloorLayerTile.FLOOR || tile == FloorLayerTile.POINT;
 }

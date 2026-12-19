@@ -16,6 +16,7 @@ public static class StageDecoder
         int i = 0;
         foreach (var node in tileArray)
         {
+            if (node is null) continue;
             int id = node.GetValue<int>();
             TileVec pos = new(i % sizeX, i / sizeX);
             tiles[pos] = (FloorLayerTile)id;

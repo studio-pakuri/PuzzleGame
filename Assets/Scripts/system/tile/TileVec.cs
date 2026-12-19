@@ -34,4 +34,10 @@ public readonly struct TileVec : IEquatable<TileVec>
     }
 
     public bool Equals(TileVec other) => x == other.x && y == other.y;
+
+    public void Deconstruct(out int x, out int y)
+    {
+        x = this.x;
+        y = this.y;
+    }
 }
