@@ -46,7 +46,7 @@ public class StageEditerSystem : MonoBehaviour
         var path = StandaloneFileBrowser.SaveFilePanel("Save File", "", "", "");
         JsonObject jsonObject = new();
         StageEncoder.Encode(new DictionaryFloorViewWrapper(floor), board, jsonObject);
-        using Stream stream = new FileStream(path, FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
-        jsonObject.WriteTo(new Utf8JsonWriter(stream));
+        using Utf8JsonWriter writer = new(new FileStream(path, FileMode.OpenOrCreate, FileAccess.Write, FileShare.None));
+        jsonObject.WriteTo(writer);
     }
 }
