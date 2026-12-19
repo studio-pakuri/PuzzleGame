@@ -1,9 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using SFB;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
 
 public class StageEditerSystem : MonoBehaviour
 {
@@ -36,5 +38,15 @@ public class StageEditerSystem : MonoBehaviour
     public void SetAction(EditerAction newEditerAction)
     {
         editerAction = newEditerAction;
+    }
+
+
+    public void Save()
+    {
+        var path = StandaloneFileBrowser.SaveFilePanel("Save File", "", "", "");
+        JsonObject jsonObject = new();
+        StageEncoder.Encode(new DictionaryFloorViewWrapper(floor), board, jsonObject);
+        using Stream stream = new FileStream(path, FileMode.OpenOrCreate, FileAccess.Write, FileShare.None);
+        jsonObject.WriteTo(new Utf8JsonWriter(stream));
     }
 }
