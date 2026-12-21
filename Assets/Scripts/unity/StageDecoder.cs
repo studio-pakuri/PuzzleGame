@@ -16,10 +16,12 @@ public static class StageDecoder
         int i = 0;
         foreach (var node in tileArray)
         {
-            if (node is null) continue;
-            int id = node.GetValue<int>();
-            TileVec pos = new(i % sizeX, i / sizeX);
-            tiles[pos] = (FloorLayerTile)id;
+            if (node is not null)
+            {
+                int id = node.GetValue<int>();
+                TileVec pos = new(i % sizeX, i / sizeX);
+                tiles[pos] = (FloorLayerTile)id;
+            }
             i++;
         }
 

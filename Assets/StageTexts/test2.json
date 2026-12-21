@@ -1,0 +1,25 @@
+{
+    "tiles": {
+        "x": 6,
+        "y": 5,
+        "array": [
+            0,0,0,null,null,null,
+            0,1,0,null,null,null,
+            0,1,0,0,0,null,
+            0,1,1,2,0,null,
+            0,0,0,0,0,null
+        ]
+    },
+    "objects": [
+        {
+            "x": 1,
+            "y": 1,
+            "type": 0
+        },
+        {
+            "x": 2,
+            "y": 3,
+            "type": 1
+        }
+    ]
+}

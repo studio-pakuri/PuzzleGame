@@ -43,7 +43,11 @@ public class StageEditerSystem : MonoBehaviour
 
     public void Save()
     {
-        var path = StandaloneFileBrowser.SaveFilePanel("Save File", "", "", "");
+        var extension = new[]
+        {
+            new ExtensionFilter("Json", "json"),
+        };
+        var path = StandaloneFileBrowser.SaveFilePanel("Save File", "", "", extension);
         JsonObject jsonObject = new();
         StageEncoder.Encode(new DictionaryFloorViewWrapper(floor), board, jsonObject);
         using Utf8JsonWriter writer = new(new FileStream(path, FileMode.OpenOrCreate, FileAccess.Write, FileShare.None));

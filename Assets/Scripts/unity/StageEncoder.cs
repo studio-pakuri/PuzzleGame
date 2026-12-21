@@ -7,35 +7,30 @@ public static class StageEncoder
 {
     public static void Encode(IFloorView floor, IBoardView board, JsonObject jsonObject)
     {
-        Dictionary<TileVec, FloorLayerTile> dictionary = new(floor);
-        if (dictionary.Count == 0) throw new ArgumentException();
         int minX = 0;
         int minY = 0;
         int maxX = 0;
         int maxY = 0;
-        foreach (var (x, y) in dictionary.Keys)
+        bool isEmpty = true;
+        foreach (var ((x, y), _) in floor)
         {
             minX = Math.Min(minX, x);
             minY = Math.Min(minY, y);
             maxX = Math.Max(maxX, x);
             maxY = Math.Max(maxY, y);
+            isEmpty = false;
         }
-        int sizeX = maxX - minX;
-        int sizeY = maxY - minY;
+        if (isEmpty) throw new InvalidOperationException("Floor is empty, cannot encode stage.");
+        int sizeX = maxX - minX + 1;
+        int sizeY = maxY - minY + 1;
         TileVec offset = new(-minX, -minY);
 
         JsonArray tileArray = new();
         for (int i = 0; i < sizeX * sizeY; i++)
         {
-            TileVec vec = new TileVec(i % sizeX, i / sizeX) + offset;
-            if (dictionary.TryGetValue(vec, out var tile))
-            {
-                tileArray.Add((int)tile);
-            }
-            else
-            {
-                tileArray.Add(null);
-            }
+            TileVec vec = new TileVec(i % sizeX, i / sizeX) - offset;
+            FloorLayerTile? tile = floor.GetTile(vec);
+            tileArray.Add(tile.HasValue ? (int)tile.Value : (int?)null);
         }
 
         JsonArray objectArray = new();
@@ -47,6 +42,7 @@ public static class StageEncoder
             objectData["x"] = tileVec.x;
             objectData["y"] = tileVec.y;
             objectData["type"] = (int)boardObject.type;
+            objectArray.Add(objectData);
         }
 
         JsonObject tileData = new();
