@@ -7,7 +7,6 @@ public class StageManager : MonoBehaviour
 {
     int rows;
     int columns;
-    Dictionary<GameObject, Vector2Int> moveObjPositionOnStage = new();
     FloorLayer floorLayer;
     MutableBoardState boardState;
     Stack<BoardState> history = new();
