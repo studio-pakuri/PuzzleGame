@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class BoardRenderer : MonoBehaviour
 {
-    public int rows;
-    public int columns;
     public TileVecConverter tileVecConverter;
     List<GameObject> blocks = new();
     GameObject player;

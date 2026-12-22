@@ -2,33 +2,36 @@ using System.Collections.Generic;
 using System.Text.Json.Nodes;
 using System.Text.Json;
 using UnityEngine;
+using SFB;
 
 public class StageManager : MonoBehaviour
 {
-    int rows;
-    int columns;
     FloorLayer floorLayer;
     MutableBoardState boardState;
     Stack<BoardState> history = new();
-    [SerializeField] TextAsset stageFile;
+    public IStageProvider stageProvider;
     [SerializeField] BoardRenderer boardRenderer;
     TileVec? playerPosCache;
 
     public void LoadStageData()
     {
-        byte[] bytes = stageFile.bytes;
-        Utf8JsonReader reader = new(new System.ReadOnlySpan<byte>(bytes));
-        StageDecoder.Result result = StageDecoder.Decode(JsonNode.Parse(ref reader).AsObject());
-        floorLayer = result.floorLayer;
-        boardState = result.boardState;
-        rows = result.size.y;
-        columns = result.size.x;
+        if (stageProvider is null)
+        {
+            var extension = new[]
+            {
+                new ExtensionFilter("Json", "json"),
+            };
+            var path = StandaloneFileBrowser.OpenFilePanel("Open File", "", extension, false);
+            byte[] bytes = System.IO.File.ReadAllBytes(path[0]);
+            Utf8JsonReader reader = new(new System.ReadOnlySpan<byte>(bytes));
+            stageProvider = StageDecoder.Decode(JsonNode.Parse(ref reader).AsObject());
+        }
+        floorLayer = new FloorLayer(stageProvider.GetFloorView());
+        boardState = new MutableBoardState(stageProvider.GetBoardView());
     }
 
     public void CreateStage()
     {
-        boardRenderer.rows = rows;
-        boardRenderer.columns = columns;
         boardRenderer.CreateStage(floorLayer, boardState);
     }
     public bool IsWall(TileVec position)
@@ -57,13 +60,13 @@ public class StageManager : MonoBehaviour
         }
         return blockCount == clearCount;
     }
-    
+
     public TileVec? GetPlayerPos()
     {
         if (playerPosCache is not null)
         {
             TileVec cache = (TileVec)playerPosCache;
-            
+
             if (boardState.TryGetObject(cache, out BoardObject boardObject))
             {
                 if (boardObject.type == BoardObjectTypes.PLAYER) return cache;
@@ -111,5 +114,12 @@ public class StageManager : MonoBehaviour
             return true;
         }
         return false;
+    }
+    
+    public void ResetStage()
+    {
+        boardState.Overwrite(stageProvider.GetBoardView());
+        boardRenderer.UpdateStage(floorLayer, boardState);
+        history.Clear();
     }
 }

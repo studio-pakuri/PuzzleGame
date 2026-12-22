@@ -204,7 +204,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 212068480}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 424263379}
+        m_TargetAssemblyTypeName: StageEditerSystem, Assembly-CSharp
+        m_MethodName: TestPlay
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &212068480
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1752,8 +1764,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f6edbcf91f020344c819ced4f2ccb87a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rows: 0
-  columns: 0
   prefabs:
   - {fileID: 6669028854365543035, guid: 38b342630dcab374491f788cacb2fa1b, type: 3}
   - {fileID: 6295459046462114925, guid: c44912157bdf4c640866644bf41f20ff, type: 3}

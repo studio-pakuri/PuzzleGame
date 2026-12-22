@@ -5,7 +5,9 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using SFB;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 
 public class StageEditerSystem : MonoBehaviour
 {
@@ -52,5 +54,18 @@ public class StageEditerSystem : MonoBehaviour
         StageEncoder.Encode(new DictionaryFloorViewWrapper(floor), board, jsonObject);
         using Utf8JsonWriter writer = new(new FileStream(path, FileMode.OpenOrCreate, FileAccess.Write, FileShare.None));
         jsonObject.WriteTo(writer);
+    }
+
+    public void TestPlay()
+    {
+        IStageProvider stageProvider = new StageProviderImpl(new DictionaryFloorViewWrapper(floor), board);
+        void LoadSceneCallback(Scene scene, LoadSceneMode mode)
+        {
+            StageManager stageManager = FindObjectOfType<StageManager>();
+            stageManager.stageProvider = stageProvider;
+            SceneManager.sceneLoaded -= LoadSceneCallback;
+        }
+        SceneManager.sceneLoaded += LoadSceneCallback;
+        SceneManager.LoadScene("GameScene");
     }
 }

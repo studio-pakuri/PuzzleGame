@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.Json.Nodes;
 public static class StageDecoder
 {
-    public static Result Decode(JsonObject jsonObject)
+    public static IStageProvider Decode(JsonObject jsonObject)
     {
         Dictionary<TileVec, FloorLayerTile> tiles = new();
         MutableBoardState boardState = new();
@@ -34,18 +34,6 @@ public static class StageDecoder
             boardState.SetObject(new BoardObject((BoardObjectType)id), pos);
         }
 
-        return new Result(new FloorLayer(tiles), boardState, new TileVec(sizeX, sizeY));
-    }
-    public readonly struct Result
-    {
-        public readonly FloorLayer floorLayer;
-        public readonly MutableBoardState boardState;
-        public readonly TileVec size;
-        public Result(FloorLayer floorLayer, MutableBoardState boardState, TileVec size)
-        {
-            this.floorLayer = floorLayer;
-            this.boardState = boardState;
-            this.size = size;
-        }
+        return new StageProviderImpl(new DictionaryFloorViewWrapper(tiles), boardState);
     }
 }

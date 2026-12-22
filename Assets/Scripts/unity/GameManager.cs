@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -40,8 +39,7 @@ public class GameManager : MonoBehaviour
     {
         if (stageManager.IsAllClear())
         {
-            string currentScene = SceneManager.GetActiveScene().name;
-            SceneManager.LoadScene(currentScene);
+            stageManager.ResetStage();
         }
     }
 }
